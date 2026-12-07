@@ -4,7 +4,7 @@
 
 ## 1. ရည်ရွယ်ချက်နှင့် Architecture
 
-<img src="https://blog.containerize.com/how-to-use-nginx-as-load-balancer-for-your-application/images/nginx-as-load-balancer.png" alt="Logo" width="1000">
+<img src="https://linuxcapable.com/wp-content/uploads/2024/07/how-to-enable-reuseport-in-nginx-feature-image.png" alt="Logo" width="1000">
 
 Application replicas များအကြား HTTP/HTTPS request ဖြန့်ဝေရန်။
 
