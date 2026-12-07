@@ -4,6 +4,8 @@
 
 ## 1. ရည်ရွယ်ချက်နှင့် Architecture
 
+<img src="https://0a515t3ure77wbvx.public.blob.vercel-storage.com/articles/1782812192552-reverse-proxy.webp" alt="Logo" width="1000">
+
 Client request ကို domain သို့မဟုတ် URL path အလိုက် Backend Service သို့ ပို့ပေးရန်။
 
 ```text
