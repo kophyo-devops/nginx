@@ -4,6 +4,105 @@
 
 ## 1. ရည်ရွယ်ချက်နှင့် Architecture
 
+<svg viewBox="0 0 800 360" width="100%" height="auto" xmlns="http://w3.org" style="background:#0f172a; border-radius:12px; font-family:system-ui, -apple-system, sans-serif;">
+  <defs>
+    <!-- Glowing Packet Filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Routing Paths -->
+    <path id="path-in" d="M 140 180 L 340 180" />
+    <path id="path-out-1" d="M 440 180 C 520 180, 520 70, 620 70" />
+    <path id="path-out-2" d="M 440 180 L 620 180" />
+    <path id="path-out-3" d="M 440 180 C 520 180, 520 290, 620 290" />
+  </defs>
+
+  <!-- Static Connection Tracks -->
+  <g stroke="#334155" stroke-width="3" fill="none" stroke-dasharray="6 6">
+    <use href="#path-in" />
+    <use href="#path-out-1" />
+    <use href="#path-out-2" />
+    <use href="#path-out-3" />
+  </g>
+
+  <!-- Animated Incoming Packets -->
+  <circle r="6" fill="#38bdf8" filter="url(#glow)">
+    <animateMotion dur="1.5s" repeatCount="indefinite" begin="0s">
+      <mpath href="#path-in" />
+    </animateMotion>
+  </circle>
+  <circle r="6" fill="#38bdf8" filter="url(#glow)">
+    <animateMotion dur="1.5s" repeatCount="indefinite" begin="0.5s">
+      <mpath href="#path-in" />
+    </animateMotion>
+  </circle>
+  <circle r="6" fill="#38bdf8" filter="url(#glow)">
+    <animateMotion dur="1.5s" repeatCount="indefinite" begin="1.0s">
+      <mpath href="#path-in" />
+    </animateMotion>
+  </circle>
+
+  <!-- Animated Upstream Packets (Round-Robin) -->
+  <circle r="6" fill="#22c55e" filter="url(#glow)">
+    <animateMotion dur="1.5s" repeatCount="indefinite" begin="0.5s">
+      <mpath href="#path-out-1" />
+    </animateMotion>
+  </circle>
+  <circle r="6" fill="#22c55e" filter="url(#glow)">
+    <animateMotion dur="1.5s" repeatCount="indefinite" begin="1.0s">
+      <mpath href="#path-out-2" />
+    </animateMotion>
+  </circle>
+  <circle r="6" fill="#22c55e" filter="url(#glow)">
+    <animateMotion dur="1.5s" repeatCount="indefinite" begin="1.5s">
+      <mpath href="#path-out-3" />
+    </animateMotion>
+  </circle>
+
+  <!-- Client Node -->
+  <g transform="translate(40, 145)">
+    <rect width="100" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+    <text x="50" y="32" fill="#f8fafc" font-size="14" font-weight="600" text-anchor="middle">Clients</text>
+    <text x="50" y="50" fill="#94a3b8" font-size="11" text-anchor="middle">HTTPS / TCP</text>
+  </g>
+
+  <!-- NGINX Load Balancer Node -->
+  <g transform="translate(340, 130)">
+    <rect width="100" height="100" rx="14" fill="#064e3b" stroke="#10b981" stroke-width="2.5" />
+    <text x="50" y="45" fill="#ecfdf5" font-size="16" font-weight="700" text-anchor="middle">NGINX</text>
+    <text x="50" y="65" fill="#6ee7b7" font-size="11" text-anchor="middle">Load Balancer</text>
+    <text x="50" y="82" fill="#a7f3d0" font-size="10" text-anchor="middle">Round Robin</text>
+  </g>
+
+  <!-- Upstream Server 1 -->
+  <g transform="translate(620, 40)">
+    <rect width="130" height="60" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+    <circle cx="20" cy="30" r="5" fill="#22c55e" />
+    <text x="75" y="27" fill="#f8fafc" font-size="13" font-weight="600" text-anchor="middle">Server 01</text>
+    <text x="75" y="44" fill="#94a3b8" font-size="11" text-anchor="middle">10.0.0.1:8080</text>
+  </g>
+
+  <!-- Upstream Server 2 -->
+  <g transform="translate(620, 150)">
+    <rect width="130" height="60" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+    <circle cx="20" cy="30" r="5" fill="#22c55e" />
+    <text x="75" y="27" fill="#f8fafc" font-size="13" font-weight="600" text-anchor="middle">Server 02</text>
+    <text x="75" y="44" fill="#94a3b8" font-size="11" text-anchor="middle">10.0.0.2:8080</text>
+  </g>
+
+  <!-- Upstream Server 3 -->
+  <g transform="translate(620, 260)">
+    <rect width="130" height="60" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+    <circle cx="20" cy="30" r="5" fill="#22c55e" />
+    <text x="75" y="27" fill="#f8fafc" font-size="13" font-weight="600" text-anchor="middle">Server 03</text>
+    <text x="75" y="44" fill="#94a3b8" font-size="11" text-anchor="middle">10.0.0.3:8080</text>
+  </g>
+</svg>
+
+<!-- <img src="https://external-preview.redd.it/critical-nginx-nginx2root-bugs-let-attackers-hijack-servers-v0-bgqeap4qby98nUB_0sIVI9RttqUuZMgtsXBGUhCPL6Y.jpeg?width=640&crop=smart&auto=webp&s=a8e3105e625b4d3c690c2882d74a00e5c7e51c11" alt="Logo" width="800"> -->
+
 Application replicas များအကြား HTTP/HTTPS request ဖြန့်ဝေရန်။
 
 ```text
