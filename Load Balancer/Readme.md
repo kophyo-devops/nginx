@@ -4,7 +4,9 @@
 
 ## 1. ရည်ရွယ်ချက်နှင့် Architecture
 
-[![Load Balancer](https://www.youtube.com/shorts/IqNy7YRmmyY?feature=share)](https://www.youtube.com/shorts/IqNy7YRmmyY?feature=share)
+
+<iframe width="560" height="315" src="https://www.youtube.com/shorts/IqNy7YRmmyY?feature=share" frameborder="0" allowfullscreen></iframe>
+
 
 <!-- <img src="https://external-preview.redd.it/critical-nginx-nginx2root-bugs-let-attackers-hijack-servers-v0-bgqeap4qby98nUB_0sIVI9RttqUuZMgtsXBGUhCPL6Y.jpeg?width=640&crop=smart&auto=webp&s=a8e3105e625b4d3c690c2882d74a00e5c7e51c11" alt="Logo" width="800"> -->
 
