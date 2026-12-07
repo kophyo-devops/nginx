@@ -4,7 +4,7 @@
 
 ## 1. ရည်ရွယ်ချက်နှင့် Architecture
 
-<img src="https://linuxcapable.com/wp-content/uploads/2026/05/how-to-configure-nginx-server-blocks-virtual-hosts-feature-image-640x404.png" alt="Logo" width="1000">
+<img src="https://icstutorial.com/wp-content/uploads/2026/11/Nginx.png" alt="Logo" width="1000">
 
 HTML, CSS, JavaScript, image နှင့် static build files များကို Nginx က တိုက်ရိုက် serve လုပ်ရန်။
 
